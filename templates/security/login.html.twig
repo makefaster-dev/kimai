@@ -13,8 +13,9 @@
     {% if tabler_bundle.isRightToLeft() %}
         {{ encore_entry_link_tags('app-rtl') }}
     {% else %}
-        {# reduced stylesheet with only the rules the login screens use, see bin/build-login-css.sh #}
-        <link rel="stylesheet" href="{{ asset('login.css') }}">
+        {# reduced stylesheet with only the rules the login screens use, inlined to
+           save a render-blocking request, see bin/build-login-css.sh #}
+        <style>{{ source('security/login-inline.css') }}</style>
     {% endif %}
     {% set event = trigger(constant('App\\Event\\ThemeEvent::STYLESHEET')) %}
     {{ event.content|raw }}
