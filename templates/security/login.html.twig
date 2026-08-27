@@ -20,7 +20,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    {{ encore_entry_script_tags('app') }}
+    {# The signed-out login form is plain HTML and does not need the authenticated app bundle #}
     {% set event = trigger(constant('App\\Event\\ThemeEvent::JAVASCRIPT')) %}
     <script>
         let profile = localStorage.getItem('kimai_profile');
