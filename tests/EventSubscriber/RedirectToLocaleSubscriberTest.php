@@ -100,7 +100,7 @@ class RedirectToLocaleSubscriberTest extends TestCase
         $urlGenerator
             ->expects($this->once())
             ->method('generate')
-            ->with('homepage', ['_locale' => 'de'])
+            ->with('login', ['_locale' => 'de'])
             ->willReturn('/de');
 
         $sut = new RedirectToLocaleSubscriber($urlGenerator, $this->createLocaleService(), $storage);
@@ -122,7 +122,7 @@ class RedirectToLocaleSubscriberTest extends TestCase
         $urlGenerator
             ->expects($this->once())
             ->method('generate')
-            ->with('homepage', ['_locale' => 'en'])
+            ->with('login', ['_locale' => 'en'])
             ->willReturn('/en');
 
         $sut = new RedirectToLocaleSubscriber($urlGenerator, $this->createLocaleService(), $storage);
