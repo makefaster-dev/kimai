@@ -13,14 +13,15 @@
     {% if tabler_bundle.isRightToLeft() %}
         {{ encore_entry_link_tags('app-rtl') }}
     {% else %}
-        {{ encore_entry_link_tags('app') }}
+        {# reduced stylesheet with only the rules the login screens use, see bin/build-login-css.sh #}
+        <link rel="stylesheet" href="{{ asset('login.css') }}">
     {% endif %}
     {% set event = trigger(constant('App\\Event\\ThemeEvent::STYLESHEET')) %}
     {{ event.content|raw }}
 {% endblock %}
 
 {% block javascripts %}
-    {{ encore_entry_script_tags('app') }}
+    {# The signed-out login form is plain HTML and does not need the authenticated app bundle #}
     {% set event = trigger(constant('App\\Event\\ThemeEvent::JAVASCRIPT')) %}
     <script>
         let profile = localStorage.getItem('kimai_profile');

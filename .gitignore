@@ -66,3 +66,9 @@ yarn-error.log
 /nbproject/*
 
 .dockerhub.secrets
+
+# pre-compressed static assets (bin/precompress-assets.sh)
+public/build/**/*.br
+public/build/**/*.gz
+public/login.css.br
+public/login.css.gz

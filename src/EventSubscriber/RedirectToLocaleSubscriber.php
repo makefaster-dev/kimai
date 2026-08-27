@@ -58,10 +58,12 @@ final class RedirectToLocaleSubscriber implements EventSubscriberInterface
         }
 
         $preferredLanguage = null;
+        $authenticated = false;
 
         if (null !== ($token = $this->storage->getToken())) {
             $user = $token->getUser();
             if ($user instanceof User) {
+                $authenticated = true;
                 $preferredLanguage = $user->getLanguage();
             }
         }
@@ -76,7 +78,11 @@ final class RedirectToLocaleSubscriber implements EventSubscriberInterface
             $preferredLanguage = $request->getPreferredLanguage(array_unique($allLanguages));
         }
 
-        $response = new RedirectResponse($this->urlGenerator->generate('homepage', ['_locale' => $preferredLanguage ?? 'en']));
+        // anonymous visitors would be redirected from the (secured) homepage to the
+        // login form anyway: send them there directly and skip one redirect round trip
+        $route = $authenticated ? 'homepage' : 'login';
+
+        $response = new RedirectResponse($this->urlGenerator->generate($route, ['_locale' => $preferredLanguage ?? 'en']));
         $event->setResponse($response);
     }
 }
